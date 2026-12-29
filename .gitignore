@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+credentials.json
+token.json
+outputs/
+*.log
+*.db
+.DS_Store
