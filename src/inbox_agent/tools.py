@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from datetime import date, datetime
 import json
 from pathlib import Path
 import re
@@ -35,6 +36,22 @@ def _classify_email(subject: str, body: str, injection_detected: bool) -> tuple[
     if any(k in lower for k in ("check-in", "flight", "pnr", "boarding")):
         return ("TRAVEL", "Complete online web check-in", "MEDIUM")
     return ("FYI", "No immediate deadline detected", "LOW")
+
+
+def _normalize_ics_date(raw_due: str, today: date | None = None) -> str:
+    ref = today or date.today()
+    cleaned = raw_due.strip()
+    iso_compact = cleaned.replace("-", "")
+    if len(iso_compact) == 8 and iso_compact.isdigit():
+        return iso_compact
+    for fmt in ("%b %d", "%B %d"):
+        try:
+            parsed = datetime.strptime(cleaned, fmt)
+            year = ref.year + (1 if (parsed.month, parsed.day) < (ref.month, ref.day) else 0)
+            return f"{year:04d}{parsed.month:02d}{parsed.day:02d}"
+        except ValueError:
+            continue
+    return ref.strftime("%Y%m%d")
 
 
 class ToolRegistry:
@@ -204,8 +221,7 @@ class ToolRegistry:
         deadlines = args.get("deadlines", [])
         lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TufelAli//InboxTriageAgent//EN"]
         for item in deadlines:
-            due_raw = str(item.get("due_date", "")).replace("-", "")
-            dt = due_raw if len(due_raw) == 8 and due_raw.isdigit() else "20261231"
+            dt = _normalize_ics_date(str(item.get("due_date", "")))
             summary = str(item.get("source_subject", "Email Deadline")).replace("\n", " ")
             lines.extend(
                 [

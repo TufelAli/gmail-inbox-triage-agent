@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date
 import json
 from pathlib import Path
 import sys
@@ -13,7 +14,7 @@ from inbox_agent.agent import ReActInboxAgent  # noqa: E402
 from inbox_agent.gmail_client import MockGmailProvider  # noqa: E402
 from inbox_agent.guardrails import ApprovalGate  # noqa: E402
 from inbox_agent.llm_client import DeterministicScriptedBackend  # noqa: E402
-from inbox_agent.tools import ToolRegistry  # noqa: E402
+from inbox_agent.tools import ToolRegistry, _normalize_ics_date  # noqa: E402
 
 
 class _LoopingMockLLM:
@@ -175,6 +176,12 @@ class InboxTriageAgentTests(unittest.TestCase):
         self.assertEqual(result["summary"], {"recovered": True})
         self.assertIn("Unknown tool: delete_all_emails", result["steps"][0].observation)
         self.assertEqual(result["steps"][1].tool_name, "list_emails")
+
+    def test_ics_date_normalization_for_month_day_strings(self) -> None:
+        anchor = date(2026, 12, 31)
+        self.assertEqual(_normalize_ics_date("2027-01-05", today=anchor), "20270105")
+        self.assertEqual(_normalize_ics_date("Jan 15", today=anchor), "20270115")
+        self.assertEqual(_normalize_ics_date("December 31", today=anchor), "20261231")
 
 
 if __name__ == "__main__":
