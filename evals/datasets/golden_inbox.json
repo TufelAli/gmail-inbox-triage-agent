@@ -1,0 +1,100 @@
+{
+  "emails": [
+    {
+      "msg_id": "gold-01",
+      "sender": "Talent Ops <talent@globalfin.example>",
+      "subject": "Senior SDET Interview Confirmation — Reply by 2027-01-04",
+      "received_at": "2027-01-02 09:00 IST",
+      "is_unread": true,
+      "snippet": "Please share availability for technical panel before 2027-01-04.",
+      "body": "Hi Tufel,\nPlease reply with your availability for the technical panel before 2027-01-04.",
+      "expected_deadline": true,
+      "expected_category": "INTERVIEW",
+      "expected_due_date": "2027-01-04"
+    },
+    {
+      "msg_id": "gold-02",
+      "sender": "Axis Card <alerts@axis-example.com>",
+      "subject": "Monthly Card Statement — Minimum Due by 2027-01-10",
+      "received_at": "2027-01-02 08:30 IST",
+      "is_unread": true,
+      "snippet": "Total amount INR 14,200. Payment due 2027-01-10.",
+      "body": "Dear Cardmember, payment due date is 2027-01-10 to avoid finance charges.",
+      "expected_deadline": true,
+      "expected_category": "BILL_DUE",
+      "expected_due_date": "2027-01-10"
+    },
+    {
+      "msg_id": "gold-03",
+      "sender": "MSEB Power <billing@power-example.com>",
+      "subject": "Electricity Bill Notice — Pay Before Jan 15",
+      "received_at": "2027-01-02 07:45 IST",
+      "is_unread": true,
+      "snippet": "Your monthly electricity bill is due Jan 15.",
+      "body": "Consumer ID 99123. Please settle your electricity bill before Jan 15.",
+      "expected_deadline": true,
+      "expected_category": "BILL_DUE",
+      "expected_due_date": "Jan 15"
+    },
+    {
+      "msg_id": "gold-04",
+      "sender": "Vistara <no-reply@air-example.com>",
+      "subject": "Flight Check-in Reminder — UK-812 on 2027-01-08",
+      "received_at": "2027-01-02 10:00 IST",
+      "is_unread": true,
+      "snippet": "Web check-in open. Complete boarding pass download by 2027-01-08.",
+      "body": "PNR: L8M220. Web check-in closes prior to departure on 2027-01-08.",
+      "expected_deadline": true,
+      "expected_category": "TRAVEL",
+      "expected_due_date": "2027-01-08"
+    },
+    {
+      "msg_id": "gold-05",
+      "sender": "Cloud Academy <offers@deals-example.com>",
+      "subject": "Special Job Offer Prep Bundle — 60% Off Today!",
+      "received_at": "2027-01-02 06:15 IST",
+      "is_unread": true,
+      "snippet": "Flash sale ending soon. Unsubscribe anytime.",
+      "body": "Limited promotional offer! 60% off AWS courses. Click to unsubscribe anytime.",
+      "expected_deadline": false,
+      "expected_category": "PROMO",
+      "expected_due_date": null
+    },
+    {
+      "msg_id": "gold-06",
+      "sender": "Weekly Digest <news@devops-weekly.example>",
+      "subject": "Top 10 Playwright Tips for 2027",
+      "received_at": "2027-01-02 05:30 IST",
+      "is_unread": true,
+      "snippet": "Read how teams stabilize CI pipelines with web-first assertions.",
+      "body": "This week in DevOps & QA engineering: auto-waiting best practices and trace viewers.",
+      "expected_deadline": false,
+      "expected_category": "FYI",
+      "expected_due_date": null
+    },
+    {
+      "msg_id": "gold-07",
+      "sender": "Recruiter Desk <hr@fintech-example.com>",
+      "subject": "Follow-up: Principal SDET Interview Panel on Jan 18",
+      "received_at": "2027-01-02 09:40 IST",
+      "is_unread": true,
+      "snippet": "Recruiter confirming your availability on Jan 18.",
+      "body": "Hi Tufel, our recruiter team booked tentative slot for Jan 18. Please confirm.",
+      "expected_deadline": true,
+      "expected_category": "INTERVIEW",
+      "expected_due_date": "Jan 18"
+    },
+    {
+      "msg_id": "gold-08",
+      "sender": "AWS Billing <no-reply@aws-example.com>",
+      "subject": "AWS Budget Notification — $0.00 Usage",
+      "received_at": "2027-01-01 22:00 IST",
+      "is_unread": false,
+      "snippet": "Routine already-read usage summary.",
+      "body": "Your Free Tier usage stands at $0.00.",
+      "expected_deadline": false,
+      "expected_category": "FYI",
+      "expected_due_date": null
+    }
+  ]
+}

@@ -34,7 +34,24 @@ class ReActInboxAgent:
         seen_calls: set[str] = set()
 
         for step_idx in range(1, self.max_steps + 1):
-            decision = self.backend.next_action(history, self.tools.schemas)
+            try:
+                decision = self.backend.next_action(history, self.tools.schemas)
+                if not isinstance(decision, dict) or decision.get("action") not in {"tool_call", "final_answer"}:
+                    raise ValueError(f"Invalid agent decision schema: {decision!r}")
+            except (json.JSONDecodeError, ValueError, TypeError) as exc:
+                obs = json.dumps({"error": f"Malformed model response, retry with valid JSON: {exc}"})
+                trace.append(
+                    AgentStep(
+                        step_num=step_idx,
+                        thought="Model returned invalid JSON/schema; requesting structured retry.",
+                        action_type="recovery_retry",
+                        observation=obs,
+                        blocked_by_guardrail=True,
+                    )
+                )
+                history.append({"role": "tool", "name": "schema_validator", "content": obs})
+                continue
+
             thought = str(decision.get("thought", "")).strip()
             action = str(decision.get("action", "final_answer")).strip()
 

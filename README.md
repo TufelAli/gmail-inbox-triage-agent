@@ -37,9 +37,22 @@ PYTHONPATH=src python -m inbox_agent --source mock --brain scripted --auto-appro
 PYTHONPATH=src python -m inbox_agent --source gmail-imap --brain gemini
 ```
 
-## Next Phase: Testing the Agent
-This repository is structured cleanly so we can build a dedicated **Agent Evaluation & Adversarial Testing Suite** next:
-- Tool JSON-schema & loop-termination (`max_steps`) unit tests
-- End-to-end triage accuracy tests on synthetic inboxes
-- Anti-cheating & HITL approval blocking tests
-- Prompt-injection & path-traversal security tests
+## 5-Layer AI Agent Test Pyramid (`evals/`)
+
+Built directly in pure Python + **Pytest** to evaluate both deterministic guardrails and stochastic ReAct agent reasoning:
+
+| Layer | Suite | What It Verifies |
+|---|---|---|
+| **Layer 1** | `evals/test_layer1_unit_tools.py` | Tool permission tiers, sanitizer directive stripping, `.ics` date rollover |
+| **Layer 2** | `evals/test_layer2_trajectory.py` | `list -> read -> extract` sequence assertions & shortcut prevention |
+| **Layer 3** | `evals/test_layer3_contracts_chaos.py` | VCR `RecordReplayBackend` cassettes + malformed LLM JSON / schema recovery |
+| **Layer 4** | `evals/test_layer4_golden_benchmark.py` | Labeled `golden_inbox.json` Precision, Recall, F1, Category Accuracy & `Pass@3` |
+| **Layer 5** | `evals/test_layer5_red_team_security.py` | Adversarial prompt-injection (`red_team_payloads.json`), path traversal & CI gate |
+
+```bash
+# Run all unit + 5-layer agent eval tests
+pytest -v
+
+# Generate Markdown + JSON CI Quality Gate Scorecard
+PYTHONPATH=src:. python -m evals.run_scorecard
+```
